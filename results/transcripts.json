@@ -1,0 +1,9 @@
+{
+  "voice_case2_hindi.wav": {
+    "text": "नमस्ते, मुझे मैगी के 12 पैकेट और ताता नमक के 20 पैकेट चाहीए. कल सुबहा दिलीवरी कर देना.",
+    "language": "hi",
+    "seconds": 31.4,
+    "transcribe_source": "local-faster-whisper-small",
+    "model": "local-faster-whisper-small"
+  }
+}

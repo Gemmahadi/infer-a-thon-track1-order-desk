@@ -1,0 +1,28 @@
+{
+  "model": "docling",
+  "attempts": [],
+  "chit_case3.png": {
+    "file": "chit_case3.png",
+    "attempts": [
+      {
+        "n": 1,
+        "seconds": 5.3,
+        "status": "ok"
+      }
+    ],
+    "markdown": "## Patel Provision - Order\n\nAashirvaad Atta 10kg - 5 bags\n\nSurf Excel 1kg - 10 pack.\n\nHaldi 2 packet.\n\nDelivery: kal subah 9 baje.",
+    "status": "ok"
+  },
+  "po_case4.pdf": {
+    "file": "po_case4.pdf",
+    "attempts": [
+      {
+        "n": 1,
+        "seconds": 2.1,
+        "status": "ok"
+      }
+    ],
+    "markdown": "## PURCHASE ORDER  PO-2026-1187\n\nGupta Store, Karol Bagh, New Delhi Date: 2026-12-04\n\nPlease supply the following items:\n\n1. Britannia Good Day Biscuits 200g  -  30 packets 2. Brooke Bond Red Label Tea 250g  -  15 packets\n\n3. Colgate MaxFresh Toothpaste 100g  -  25 tubes\n\nDelivery: 2026-12-05 morning. Payment: 7 days credit. Authorised: R. Gupta",
+    "status": "ok"
+  }
+}

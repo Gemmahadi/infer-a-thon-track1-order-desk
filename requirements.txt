@@ -1,0 +1,8 @@
+# Track 1 runtime deps (all in the shared ../sie-venv; nothing to install
+# for the harness — this file documents what the code imports).
+# SIE server + SDK live in ../sie-venv (sie-server 0.11.4, sie-sdk, torch CPU).
+numpy>=2.0
+fastapi>=0.115
+uvicorn>=0.30
+# Gemini is called through ../custom.gemini/bin/gemini.py (registered
+# connector) — no key, no extra dependency here.

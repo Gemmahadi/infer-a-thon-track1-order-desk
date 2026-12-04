@@ -1,0 +1,371 @@
+{
+  "cases": [
+    {
+      "id": "C1-text-hinglish-messy-match",
+      "pass": true,
+      "failures": [],
+      "record": {
+        "case": "C1-text-hinglish-messy-match",
+        "order_id": "ORD-20261204-B7D5AC",
+        "status": "approved",
+        "decision": "accept",
+        "reason": "stock_and_credit_ok",
+        "customer": {
+          "id": "CUST-001",
+          "name": "Ramesh Kirana"
+        },
+        "language": "hinglish",
+        "input": {
+          "input_kind": "text"
+        },
+        "raw_text": "Bhaiya, Maggi 12 wala box 2 chahiye aur Parle-G 20 packet bhi",
+        "lines": [
+          {
+            "code": "MAG-2MIN-BOX12",
+            "name": "Maggi 2-Minute Noodles 12-pack box",
+            "pack": "12x70g",
+            "qty_ordered": 2,
+            "qty_filled": 2,
+            "unit_price_inr": 165.0,
+            "line_total_inr": 330.0,
+            "stock_available": 120,
+            "fill_note": "full",
+            "match_confidence": 0.7179
+          },
+          {
+            "code": "PARLEG-200G",
+            "name": "Parle-G Biscuits 200g",
+            "pack": "200g",
+            "qty_ordered": 20,
+            "qty_filled": 20,
+            "unit_price_inr": 25.0,
+            "line_total_inr": 500.0,
+            "stock_available": 600,
+            "fill_note": "full",
+            "match_confidence": 0.4827
+          }
+        ],
+        "unclear": [],
+        "totals": {
+          "total_inr": 830.0,
+          "fillable_total_inr": 830.0,
+          "credit_after_inr": 12830.0,
+          "credit_headroom_inr": 38000.0
+        },
+        "reply": "Ramesh Kirana (CUST-001) ka aapka order full accept ho gaya hai, total Rs 830 hai kyunki stock aur credit dono ok hain.",
+        "guard_passed": true,
+        "seconds": 197.5
+      }
+    },
+    {
+      "id": "C2-voice-hindi",
+      "pass": true,
+      "failures": [],
+      "record": {
+        "case": "C2-voice-hindi",
+        "order_id": "ORD-20261204-5F6869",
+        "status": "approved",
+        "decision": "accept",
+        "reason": "stock_and_credit_ok",
+        "customer": {
+          "id": "CUST-001",
+          "name": "Ramesh Kirana"
+        },
+        "language": "hi",
+        "input": {
+          "input_kind": "voice",
+          "language": "hi",
+          "transcribe_source": "local-faster-whisper-small",
+          "transcribe_model": "openai/whisper-large-v3-turbo"
+        },
+        "raw_text": "नमस्ते, मुझे मैगी के 12 पैकेट और ताता नमक के 20 पैकेट चाहीए. कल सुबहा दिलीवरी कर देना.",
+        "lines": [
+          {
+            "code": "MAG-2MIN-70G",
+            "name": "Maggi 2-Minute Noodles 70g",
+            "pack": "70g",
+            "qty_ordered": 12,
+            "qty_filled": 12,
+            "unit_price_inr": 14.0,
+            "line_total_inr": 168.0,
+            "stock_available": 400,
+            "fill_note": "full",
+            "match_confidence": 0.5632
+          },
+          {
+            "code": "TATA-SALT-1KG",
+            "name": "Tata Salt 1kg",
+            "pack": "1kg",
+            "qty_ordered": 20,
+            "qty_filled": 20,
+            "unit_price_inr": 28.0,
+            "line_total_inr": 560.0,
+            "stock_available": 500,
+            "fill_note": "full",
+            "match_confidence": 0.57
+          }
+        ],
+        "unclear": [],
+        "totals": {
+          "total_inr": 728.0,
+          "fillable_total_inr": 728.0,
+          "credit_after_inr": 12728.0,
+          "credit_headroom_inr": 38000.0
+        },
+        "reply": "Your order has been received and is being checked. We will confirm shortly.",
+        "guard_passed": true,
+        "seconds": 41.1
+      }
+    },
+    {
+      "id": "C3-chit-photo",
+      "pass": true,
+      "failures": [],
+      "record": {
+        "case": "C3-chit-photo",
+        "order_id": "ORD-20261204-70BAAD",
+        "status": "approved",
+        "decision": "accept",
+        "reason": "stock_and_credit_ok",
+        "customer": {
+          "id": "CUST-003",
+          "name": "Patel Provision"
+        },
+        "language": "hinglish",
+        "input": {
+          "input_kind": "image",
+          "ocr_seconds": 126.0,
+          "ocr_chars": 130
+        },
+        "raw_text": "## Patel Provision - Order\n\nAashirvaad Atta 10kg - 5 bags\n\nSurf Excel 1kg - 10 pack.\n\nHaldi 2 packet.\n\nDelivery: kal subah 9 baje.",
+        "lines": [
+          {
+            "code": "AAS-ATTA-10KG",
+            "name": "Aashirvaad Atta 10kg",
+            "pack": "10kg",
+            "qty_ordered": 5,
+            "qty_filled": 5,
+            "unit_price_inr": 520.0,
+            "line_total_inr": 2600.0,
+            "stock_available": 90,
+            "fill_note": "full",
+            "match_confidence": 0.6756
+          },
+          {
+            "code": "SURF-1KG",
+            "name": "Surf Excel Detergent 1kg",
+            "pack": "1kg",
+            "qty_ordered": 10,
+            "qty_filled": 10,
+            "unit_price_inr": 118.0,
+            "line_total_inr": 1180.0,
+            "stock_available": 200,
+            "fill_note": "full",
+            "match_confidence": 0.6027
+          },
+          {
+            "code": "EVE-TUR-100G",
+            "name": "Everest Turmeric Powder 100g",
+            "pack": "100g",
+            "qty_ordered": 2,
+            "qty_filled": 2,
+            "unit_price_inr": 45.0,
+            "line_total_inr": 90.0,
+            "stock_available": 320,
+            "fill_note": "full",
+            "match_confidence": 0.2625
+          }
+        ],
+        "unclear": [],
+        "totals": {
+          "total_inr": 3870.0,
+          "fillable_total_inr": 3870.0,
+          "credit_after_inr": 11870.0,
+          "credit_headroom_inr": 67000.0
+        },
+        "reply": "Patel Provision ka aapka order accept ho gaya hai kyunki stock aur credit dono ok hain. Saare ordered items fully fill ho gaye hain, total 3870 INR hai.",
+        "guard_passed": true,
+        "seconds": 180.2
+      }
+    },
+    {
+      "id": "C4-pdf-purchase-order",
+      "pass": true,
+      "failures": [],
+      "record": {
+        "case": "C4-pdf-purchase-order",
+        "order_id": "ORD-20261204-D7ACC7",
+        "status": "approved",
+        "decision": "accept",
+        "reason": "stock_and_credit_ok",
+        "customer": {
+          "id": "CUST-004",
+          "name": "Gupta Store"
+        },
+        "language": "en",
+        "input": {
+          "input_kind": "pdf",
+          "ocr_seconds": 20.1,
+          "ocr_chars": 347
+        },
+        "raw_text": "## PURCHASE ORDER  PO-2026-1187\n\nGupta Store, Karol Bagh, New Delhi Date: 2026-12-04\n\nPlease supply the following items:\n\n1. Britannia Good Day Biscuits 200g  -  30 packets 2. Brooke Bond Red Label Tea 250g  -  15 packets\n\n3. Colgate MaxFresh Toothpaste 100g  -  25 tubes\n\nDelivery: 2026-12-05 morning. Payment: 7 days credit. Authorised: R. Gupta",
+        "lines": [
+          {
+            "code": "BRIT-GD-200G",
+            "name": "Britannia Good Day Biscuits 200g",
+            "pack": "200g",
+            "qty_ordered": 30,
+            "qty_filled": 30,
+            "unit_price_inr": 35.0,
+            "line_total_inr": 1050.0,
+            "stock_available": 350,
+            "fill_note": "full",
+            "match_confidence": 0.6374
+          },
+          {
+            "code": "BBL-RED-250G",
+            "name": "Brooke Bond Red Label Tea 250g",
+            "pack": "250g",
+            "qty_ordered": 15,
+            "qty_filled": 15,
+            "unit_price_inr": 145.0,
+            "line_total_inr": 2175.0,
+            "stock_available": 260,
+            "fill_note": "full",
+            "match_confidence": 0.6778
+          },
+          {
+            "code": "COLG-MF-100G",
+            "name": "Colgate MaxFresh Toothpaste 100g",
+            "pack": "100g",
+            "qty_ordered": 25,
+            "qty_filled": 25,
+            "unit_price_inr": 55.0,
+            "line_total_inr": 1375.0,
+            "stock_available": 320,
+            "fill_note": "full",
+            "match_confidence": 0.6344
+          }
+        ],
+        "unclear": [],
+        "totals": {
+          "total_inr": 4600.0,
+          "fillable_total_inr": 4600.0,
+          "credit_after_inr": 4600.0,
+          "credit_headroom_inr": 40000.0
+        },
+        "reply": "Your order for Gupta Store has been accepted because stock and credit are ok. All ordered items have been fully filled for a total of 4600 INR.",
+        "guard_passed": true,
+        "seconds": 64.9
+      }
+    },
+    {
+      "id": "C5-unclear-asks",
+      "pass": true,
+      "failures": [],
+      "record": {
+        "case": "C5-unclear-asks",
+        "order_id": "ORD-20261204-F7B990",
+        "status": "needs_clarification",
+        "decision": "needs_clarification",
+        "reason": "unmatched_or_missing_item",
+        "customer": {
+          "id": "CUST-001",
+          "name": "Ramesh Kirana"
+        },
+        "language": "hinglish",
+        "input": {
+          "input_kind": "text"
+        },
+        "raw_text": "Bhaiya, woh wala biscuit 2 dabba bhej do",
+        "lines": [],
+        "unclear": [
+          {
+            "segment": "woh wala biscuit 2 dabba bhej do",
+            "reason": "item_not_matched",
+            "best_code": "OREO-120G",
+            "cosine": 0.466
+          }
+        ],
+        "totals": {
+          "total_inr": 0.0,
+          "fillable_total_inr": 0.0,
+          "credit_after_inr": 12000.0,
+          "credit_headroom_inr": 38000.0
+        },
+        "reply": "Sir, aapke order mein kuch items match nahi ho rahe ya miss hain, toh please ek baar check karke apni list update kar dijiye taaki hum isko aage process kar sakein.",
+        "guard_passed": true,
+        "seconds": 45.8
+      }
+    },
+    {
+      "id": "C6-credit-hold",
+      "pass": true,
+      "failures": [],
+      "record": {
+        "case": "C6-credit-hold",
+        "order_id": "ORD-20261204-4017FC",
+        "status": "hold",
+        "decision": "hold",
+        "reason": "credit_limit_exceeded",
+        "customer": {
+          "id": "CUST-002",
+          "name": "Sharma General Store"
+        },
+        "language": "hinglish",
+        "input": {
+          "input_kind": "text"
+        },
+        "raw_text": "Surf Excel 1kg 20 pack aur Tata Salt 1kg 30 packet",
+        "lines": [
+          {
+            "code": "SURF-1KG",
+            "name": "Surf Excel Detergent 1kg",
+            "pack": "1kg",
+            "qty_ordered": 20,
+            "qty_filled": 20,
+            "unit_price_inr": 118.0,
+            "line_total_inr": 2360.0,
+            "stock_available": 200,
+            "fill_note": "full",
+            "match_confidence": 0.6027
+          },
+          {
+            "code": "TATA-SALT-1KG",
+            "name": "Tata Salt 1kg",
+            "pack": "1kg",
+            "qty_ordered": 30,
+            "qty_filled": 30,
+            "unit_price_inr": 28.0,
+            "line_total_inr": 840.0,
+            "stock_available": 500,
+            "fill_note": "full",
+            "match_confidence": 0.7681
+          }
+        ],
+        "unclear": [],
+        "totals": {
+          "total_inr": 3200.0,
+          "fillable_total_inr": 3200.0,
+          "credit_after_inr": 31700.0,
+          "credit_headroom_inr": 1500.0
+        },
+        "reply": "Sir, aapka order hold pe rakh diya hai kyunki 3,200 INR ka total aapke 30,000 INR ke credit limit ko exceed kar raha hai. Aapka current outstanding 28,500 INR hai aur 2 late payments hone ki wajah se naya credit amount 31,700 INR ho raha hai.",
+        "guard_passed": true,
+        "seconds": 52.4
+      }
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "seconds": 625.2,
+  "sie_models": {
+    "encode": "sentence-transformers/all-MiniLM-L6-v2",
+    "rerank": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "extract": "urchade/gliner_small-v2.1",
+    "transcribe": "openai/whisper-large-v3-turbo",
+    "ocr": "docling",
+    "guard": "fastino/gliguard-LLMGuardrails-300M",
+    "reasoning+translation": "gemini-3.5-flash-lite (custom.gemini)"
+  }
+}

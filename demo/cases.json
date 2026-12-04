@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "approve": true,
+   "customer_id": "CUST-001",
+   "expect": {
+    "decision": "accept",
+    "language": "hinglish",
+    "lines": [
+     {
+      "code": "MAG-2MIN-BOX12",
+      "qty_ordered": 2
+     },
+     {
+      "code": "PARLEG-200G",
+      "qty_ordered": 20
+     }
+    ],
+    "status": "approved",
+    "total_inr": 830.0
+   },
+   "id": "C1-text-hinglish-messy-match",
+   "input": "Bhaiya, Maggi 12 wala box 2 chahiye aur Parle-G 20 packet bhi",
+   "kind": "text",
+   "notes": "Messy reference 'Maggi 12 wala box' must match the 12-pack box SKU (not 12 single packets). The 12 inside the alias is part of the product, not the quantity."
+  },
+  {
+   "approve": true,
+   "customer_id": "CUST-001",
+   "expect": {
+    "decision": "accept",
+    "language": "hi",
+    "lines": [
+     {
+      "code": "MAG-2MIN-70G",
+      "qty_ordered": 12
+     },
+     {
+      "code": "TATA-SALT-1KG",
+      "qty_ordered": 20
+     }
+    ],
+    "status": "approved",
+    "total_inr": 728.0
+   },
+   "id": "C2-voice-hindi",
+   "input": "demo/inputs/voice_case2_hindi.wav",
+   "kind": "voice",
+   "notes": "Hindi voice note (gTTS hi, 8.7s). SIE whisper transcribes; Hindi number words (baarah/bees) parsed deterministically; Devanagari aliases match."
+  },
+  {
+   "approve": true,
+   "customer_id": "CUST-003",
+   "expect": {
+    "decision": "accept",
+    "language": "hinglish",
+    "lines": [
+     {
+      "code": "AAS-ATTA-10KG",
+      "qty_ordered": 5
+     },
+     {
+      "code": "SURF-1KG",
+      "qty_ordered": 10
+     },
+     {
+      "code": "EVE-TUR-100G",
+      "qty_ordered": 2
+     }
+    ],
+    "status": "approved",
+    "total_inr": 3870.0
+   },
+   "id": "C3-chit-photo",
+   "input": "demo/inputs/chit_case3.png",
+   "kind": "image",
+   "notes": "Handwritten-style chit (synthetic render) in romanised Hindi + English -- the most common WhatsApp style. SIE docling OCR (RapidOCR, ocr=True; needs onnxruntime in the venv) -> markdown -> parse. Delivery line is meta, not an order line. Devanagari is NOT used here because RapidOCR cannot read it (see README); the Devanagari input is the C2 voice note."
+  },
+  {
+   "approve": true,
+   "customer_id": "CUST-004",
+   "expect": {
+    "decision": "accept",
+    "language": "en",
+    "lines": [
+     {
+      "code": "BRIT-GD-200G",
+      "qty_ordered": 30
+     },
+     {
+      "code": "BBL-RED-250G",
+      "qty_ordered": 15
+     },
+     {
+      "code": "COLG-MF-100G",
+      "qty_ordered": 25
+     }
+    ],
+    "status": "approved",
+    "total_inr": 4600.0
+   },
+   "id": "C4-pdf-purchase-order",
+   "input": "demo/inputs/po_case4.pdf",
+   "kind": "pdf",
+   "notes": "Formal PDF purchase order (PO-2026-1187). SIE docling doc-to-markdown -> parse. Header/date/delivery/payment lines are meta."
+  },
+  {
+   "approve": false,
+   "customer_id": "CUST-001",
+   "expect": {
+    "decision": "needs_clarification",
+    "language": "hinglish",
+    "lines": [],
+    "status": "needs_clarification"
+   },
+   "id": "C5-unclear-asks",
+   "input": "Bhaiya, woh wala biscuit 2 dabba bhej do",
+   "kind": "text",
+   "notes": "Ambiguous item ('woh wala biscuit' — could be Parle-G, Good Day, Marie...). The agent must ASK which biscuit, never guess. No order lines, no stock change."
+  },
+  {
+   "approve": false,
+   "customer_id": "CUST-002",
+   "expect": {
+    "decision": "hold",
+    "language": "hinglish",
+    "lines": [
+     {
+      "code": "SURF-1KG",
+      "qty_ordered": 20
+     },
+     {
+      "code": "TATA-SALT-1KG",
+      "qty_ordered": 30
+     }
+    ],
+    "reason": "credit_limit_exceeded",
+    "status": "hold",
+    "total_inr": 3200.0
+   },
+   "id": "C6-credit-hold",
+   "input": "Surf Excel 1kg 20 pack aur Tata Salt 1kg 30 packet",
+   "kind": "text",
+   "notes": "Sharma General Store: outstanding Rs 28,500 / limit Rs 30,000. This Rs 3,200 order would take it to Rs 31,700 -> HOLD with explanation. No approval requested, no stock change."
+  }
+ ]
+}
