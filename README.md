@@ -51,6 +51,15 @@ evidence is competitive) is what makes the messy references match at all:
 without it, "Parle-G" / "Surf Excel" / "Tata Salt" all fail the rerank
 margin and the order is dropped.
 
+## Demo video
+
+A 3:05 screen recording (1280×720, voiceover, no face) walks through all
+six cases live in the demo UI — the Hinglish accept, the Hindi voice-note
+accept, the chit accept, the PDF accept, the ambiguous order the agent
+asks about, and the credit-limit hold — plus the harness numbers (6/6,
+625.2 s) and the 159-line audit trail. The video is submitted with the
+entry (Luma form) and is not stored in this repo.
+
 ## How the agent checks each case (not "the model said so")
 
 1. **Intake** — text, voice note, chit photo, or PDF. Voice goes through
