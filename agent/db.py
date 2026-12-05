@@ -99,7 +99,11 @@ CREATE TABLE IF NOT EXISTS orders (
 
 def connect(db_path=DB_PATH):
     os.makedirs(os.path.dirname(db_path), exist_ok=True)
-    conn = sqlite3.connect(db_path)
+    # check_same_thread=False: FastAPI runs the async /run endpoint on the
+    # event loop but the sync /approve endpoint in a threadpool, while both
+    # share the one OrderDesk connection. Requests are sequential in the
+    # demo, so sharing the connection across those two threads is safe.
+    conn = sqlite3.connect(db_path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
